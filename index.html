@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Git（ClarGrain）的个人主页：开源项目 spider-flow 与 AI Agent 协作探索。" />
+    <link rel="icon" href="data:," />
+    <title>Git · 个人主页</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f8fb;
+        --surface: #ffffff;
+        --surface-2: #eef2f7;
+        --ink: #111a2a;
+        --ink-2: #44536b;
+        --ink-3: #71809a;
+        --line: #d9e1ec;
+        --accent: #0b7a84;
+        --accent-ink: #ffffff;
+        --accent-soft: #e0f2f3;
+        --amber: #d98a1f;
+        --amber-soft: #fbf0dd;
+        --node: #ffffff;
+        --shadow: 0 18px 44px rgba(17, 32, 56, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1120;
+          --surface: #121b2e;
+          --surface-2: #18243c;
+          --ink: #e8eef7;
+          --ink-2: #b3c0d4;
+          --ink-3: #7f8ea6;
+          --line: #26344e;
+          --accent: #2bb3bf;
+          --accent-ink: #06272b;
+          --accent-soft: #10333c;
+          --amber: #eda83e;
+          --amber-soft: #35280f;
+          --node: #16223a;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a { color: inherit; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+      /* ---------- nav ---------- */
+      nav {
+        position: sticky; top: 0; z-index: 20;
+        backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-in { display: flex; align-items: center; gap: 18px; height: 60px; }
+      .wordmark { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 19px; text-decoration: none; letter-spacing: -0.02em; }
+      .wordmark .dot { color: var(--accent); }
+      .nav-links { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+      .nav-links a {
+        text-decoration: none; color: var(--ink-2); font-size: 15px;
+        padding: 8px 12px; border-radius: 999px; min-height: 38px;
+        display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+      .nav-links a.gh {
+        background: var(--ink); color: var(--bg); font-weight: 500; margin-left: 8px; padding: 8px 16px;
+      }
+      .nav-links a.gh:hover { background: var(--accent); color: var(--accent-ink); }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 64px 0 30px; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+      .hello {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--accent);
+        background: var(--accent-soft); border-radius: 999px; padding: 5px 13px; margin: 0 0 22px;
+      }
+      .hello::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+      h1 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 900; font-size: clamp(40px, 6.4vw, 66px);
+        line-height: 1.18; margin: 0 0 20px; letter-spacing: 0.01em;
+      }
+      h1 .name { color: var(--accent); }
+      .lede { font-size: 18px; color: var(--ink-2); margin: 0 0 30px; max-width: 34em; }
+      .lede strong { color: var(--ink); font-weight: 700; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 46px; padding: 10px 22px; border-radius: 999px;
+        text-decoration: none; font-weight: 500; font-size: 15.5px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+      /* flow diagram card */
+      .flow-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px 20px 14px;
+      }
+      .flow-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+      .flow-head .t { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 15px; }
+      .flow-head .hint { font-size: 12.5px; color: var(--ink-3); }
+      .flow-svg { width: 100%; height: auto; display: block; }
+      .flow-svg .wire { stroke: var(--ink-3); stroke-width: 1.6; fill: none; stroke-dasharray: 5 5; }
+      .flow-svg .packet { fill: var(--amber); }
+      .node { cursor: pointer; }
+      .node rect { fill: var(--node); stroke: var(--line); stroke-width: 1.4; transition: stroke 0.15s ease; }
+      .node text { fill: var(--ink); font-size: 14.5px; font-weight: 500; text-anchor: middle; font-family: "Noto Sans SC", sans-serif; }
+      .node .sub { fill: var(--ink-3); font-size: 10.5px; font-weight: 400; font-family: "IBM Plex Mono", monospace; }
+      .node:hover rect, .node:focus rect { stroke: var(--accent); }
+      .node.active rect { stroke: var(--accent); stroke-width: 2.2; fill: var(--accent-soft); }
+      .node:focus { outline: none; }
+      .flow-caption {
+        border-top: 1px dashed var(--line); padding: 12px 2px 6px;
+        font-size: 14.5px; color: var(--ink-2); min-height: 52px;
+      }
+      .flow-caption strong { color: var(--ink); }
+
+      /* ---------- stats ---------- */
+      .stats { padding: 34px 0 8px; }
+      .stats-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--line); border-radius: var(--radius);
+        background: var(--surface); overflow: hidden;
+      }
+      .stat { padding: 22px 20px 18px; }
+      .stat + .stat { border-left: 1px solid var(--line); }
+      .stat .num { font-family: "IBM Plex Mono", monospace; font-size: 34px; font-weight: 600; line-height: 1.1; }
+      .stat .num .unit { font-size: 16px; color: var(--amber); margin-left: 2px; }
+      .stat .lab { color: var(--ink-2); font-size: 14px; margin-top: 4px; }
+      .stats-note { font-size: 12.5px; color: var(--ink-3); margin: 10px 2px 0; }
+
+      /* ---------- sections ---------- */
+      section { padding: 56px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; flex-wrap: wrap; }
+      h2 {
+        font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 700;
+        font-size: clamp(27px, 4vw, 36px); margin: 0; line-height: 1.3;
+      }
+      .sec-head .en { font-family: "IBM Plex Mono", monospace; color: var(--ink-3); font-size: 14px; }
+      .sec-intro { color: var(--ink-2); margin: 0 0 28px; max-width: 44em; }
+
+      /* project */
+      .project {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 30px; box-shadow: var(--shadow);
+      }
+      .project-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; }
+      .project h3 { font-family: "IBM Plex Mono", monospace; font-size: 26px; margin: 0; font-weight: 600; }
+      .badge {
+        font-size: 12.5px; padding: 3px 11px; border-radius: 999px;
+        background: var(--amber-soft); color: var(--amber); font-weight: 500;
+      }
+      .badge.teal { background: var(--accent-soft); color: var(--accent); }
+      .project .desc { color: var(--ink-2); margin: 14px 0 20px; max-width: 46em; }
+      .project .desc strong { color: var(--ink); }
+      .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+      .feat { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
+      .feat .ft { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+      .feat .fd { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+      .project-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+      .meta { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--ink-3); }
+      .meta b { color: var(--ink); font-weight: 600; }
+      .project-foot .btn { margin-left: auto; }
+
+      /* agent office */
+      .office-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+      .office-copy p { color: var(--ink-2); margin: 0 0 16px; }
+      .office-copy p strong { color: var(--ink); }
+      .steps { list-style: none; margin: 22px 0 0; padding: 0; counter-reset: step; }
+      .steps li {
+        display: flex; gap: 14px; padding: 13px 0; border-top: 1px dashed var(--line);
+        color: var(--ink-2); font-size: 15px;
+      }
+      .steps li::before {
+        counter-increment: step; content: counter(step);
+        flex: none; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent);
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+      }
+      .steps b { color: var(--ink); }
+      .office-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; box-shadow: var(--shadow);
+      }
+      .office-card .oc-title { font-weight: 700; margin: 0 0 4px; }
+      .office-card .oc-sub { font-size: 13.5px; color: var(--ink-3); margin: 0 0 18px; }
+      .desks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .desk {
+        border: 1px solid var(--line); border-radius: 14px; padding: 14px 10px 12px;
+        text-align: center; background: var(--surface-2);
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      }
+      .desk .screens { display: flex; justify-content: center; gap: 5px; margin-bottom: 10px; }
+      .desk .screen {
+        width: 30px; height: 21px; border-radius: 4px; background: var(--surface);
+        border: 1.6px solid var(--ink-3); position: relative;
+      }
+      .desk .screen::after {
+        content: ""; position: absolute; left: 4px; right: 4px; top: 5px; height: 3px;
+        border-radius: 2px; background: var(--line);
+        box-shadow: 0 6px 0 var(--line);
+      }
+      .desk .who { font-weight: 700; font-size: 15px; }
+      .desk .role { font-size: 12px; color: var(--ink-3); font-family: "IBM Plex Mono", monospace; }
+      .desk.on { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+      .desk.on .screen { border-color: var(--accent); }
+      .desk.on .screen::after { background: var(--accent); box-shadow: 0 6px 0 var(--amber); }
+      .member-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .member-btn {
+        min-height: 40px; padding: 7px 16px; border-radius: 999px; cursor: pointer;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+        font: inherit; font-size: 14.5px;
+      }
+      .member-btn:hover { border-color: var(--accent); color: var(--ink); }
+      .member-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+      .office-status { margin: 16px 0 0; font-size: 14.5px; color: var(--ink-2); min-height: 26px; }
+      .office-status strong { color: var(--ink); }
+
+      /* now */
+      .now-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .now-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 24px; }
+      .now-card .k { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--accent); margin: 0 0 10px; }
+      .now-card h3 { margin: 0 0 8px; font-size: 19px; }
+      .now-card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+      .chip {
+        font-size: 13px; padding: 4px 12px; border-radius: 999px;
+        background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line);
+      }
+
+      /* contact */
+      .contact {
+        margin-top: 56px; border-radius: var(--radius); padding: 38px 34px;
+        background: var(--ink); color: var(--bg);
+        display: flex; flex-wrap: wrap; align-items: center; gap: 22px 36px;
+      }
+      .contact h2 { color: var(--bg); }
+      .contact p { margin: 6px 0 0; opacity: 0.78; max-width: 30em; }
+      .contact-actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 12px; }
+      .contact .btn { background: transparent; border-color: color-mix(in srgb, var(--bg) 40%, transparent); color: var(--bg); }
+      .contact .btn:hover { border-color: var(--bg); }
+      .contact .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .copy-note { font-size: 13px; opacity: 0.75; width: 100%; margin: 0; min-height: 20px; }
+
+      footer { padding: 34px 0 44px; color: var(--ink-3); font-size: 13.5px; }
+      .foot-in { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; }
+      .foot-in .mono { font-size: 13px; }
+
+      .reveal { }
+
+      @media (max-width: 860px) {
+        .hero { padding-top: 40px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+        .office-grid { grid-template-columns: 1fr; }
+        .feat-grid { grid-template-columns: repeat(2, 1fr); }
+        .now-grid { grid-template-columns: 1fr; }
+        .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        .stat:nth-child(3) { border-left: none; }
+        .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+        .contact-actions { margin-left: 0; }
+        .project { padding: 24px 20px; }
+        .project-foot .btn { margin-left: 0; }
+      }
+      @media (max-width: 520px) {
+        .nav-links a:not(.gh) { display: none; }
+        .feat-grid { grid-template-columns: 1fr; }
+        .desks { grid-template-columns: repeat(2, 1fr); }
+        .contact { padding: 28px 22px; }
+        .lede { font-size: 16.5px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .btn, .desk { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav-in">
+        <a class="wordmark" href="#top">gitlee<span class="dot">.</span></a>
+        <div class="nav-links">
+          <a href="#projects">项目</a>
+          <a href="#office">Agent 办公室</a>
+          <a href="#now">现在</a>
+          <a href="#contact">联系</a>
+          <a class="gh" href="https://github.com/ClarGrain/spider-flow" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="top" class="wrap">
+      <!-- hero -->
+      <header class="hero">
+        <div class="hero-grid">
+          <div>
+            <p class="hello">ClarGrain on GitHub</p>
+            <h1>你好，我是 <span class="name">Git</span>。<br />把重复的事，<br />交给流程和 Agent。</h1>
+            <p class="lede">
+              我做开源工具，代表作是图形化爬虫平台 <strong>spider-flow</strong>——不写代码，拖拽节点就能定义一条爬虫流程。
+              最近在探索另一件事：让多个 <strong>AI Agent</strong> 像同事一样分工、执行、验收。
+            </p>
+            <div class="cta-row">
+              <a class="btn primary" href="#projects">看我的项目</a>
+              <a class="btn" href="https://github.com/ClarGrain/spider-flow" target="_blank" rel="noopener">spider-flow 仓库 ↗</a>
+            </div>
+          </div>
+
+          <div class="flow-card" aria-label="spider-flow 爬虫流程示意">
+            <div class="flow-head">
+              <span class="t">spider-flow</span>
+              <span class="hint">点一点节点，看每一步做什么</span>
+            </div>
+            <svg class="flow-svg" viewBox="0 0 460 300" role="group" aria-label="爬虫流程节点图">
+              <path class="wire" d="M118 62 H168" />
+              <path class="wire" d="M292 62 H342" />
+              <path class="wire" d="M404 92 V138" />
+              <path class="wire" d="M342 168 H292" />
+              <path class="wire" d="M168 168 H118" />
+              <path class="wire" d="M230 198 V232" />
+              <circle class="packet" r="5">
+                <animateMotion dur="7s" repeatCount="indefinite"
+                  path="M118 62 H404 V168 H56 V62" />
+              </circle>
+              <g class="node active" data-node="fetch" tabindex="0" role="button" aria-label="抓取页面">
+                <rect x="8" y="32" width="110" height="60" rx="12" />
+                <text x="63" y="60">抓取页面</text>
+                <text class="sub" x="63" y="79">HTTP / JS 渲染</text>
+              </g>
+              <g class="node" data-node="parse" tabindex="0" role="button" aria-label="解析提取">
+                <rect x="168" y="32" width="124" height="60" rx="12" />
+                <text x="230" y="60">解析提取</text>
+                <text class="sub" x="230" y="79">CSS · XPath · 正则</text>
+              </g>
+              <g class="node" data-node="process" tabindex="0" role="button" aria-label="数据处理">
+                <rect x="342" y="32" width="110" height="60" rx="12" />
+                <text x="397" y="60">数据处理</text>
+                <text class="sub" x="397" y="79">函数 · 流程嵌套</text>
+              </g>
+              <g class="node" data-node="store" tabindex="0" role="button" aria-label="存入数据源">
+                <rect x="342" y="138" width="110" height="60" rx="12" />
+                <text x="397" y="166">存入数据源</text>
+                <text class="sub" x="397" y="185">SQL · 文件</text>
+              </g>
+              <g class="node" data-node="proxy" tabindex="0" role="button" aria-label="代理与插件">
+                <rect x="168" y="138" width="124" height="60" rx="12" />
+                <text x="230" y="166">代理与插件</text>
+                <text class="sub" x="230" y="185">Redis · OCR 等</text>
+              </g>
+              <g class="node" data-node="monitor" tabindex="0" role="button" aria-label="任务监控">
+                <rect x="8" y="138" width="110" height="60" rx="12" />
+                <text x="63" y="166">任务监控</text>
+                <text class="sub" x="63" y="185">HTTP 接口</text>
+              </g>
+              <g class="node" data-node="output" tabindex="0" role="button" aria-label="输出结果">
+                <rect x="168" y="232" width="124" height="56" rx="12" />
+                <text x="230" y="258">输出结果</text>
+                <text class="sub" x="230" y="276">CSV · XLS · JSON</text>
+              </g>
+            </svg>
+            <p class="flow-caption" id="flowCaption"></p>
+          </div>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stats-grid">
+            <div class="stat"><div class="num" data-count="26">26</div><div class="lab">GitHub 公开仓库</div></div>
+            <div class="stat"><div class="num" data-count="18">18</div><div class="lab">其中原创项目</div></div>
+            <div class="stat"><div class="num"><span data-count="54">54</span><span class="unit">★</span></div><div class="lab">spider-flow 的 Star</div></div>
+            <div class="stat"><div class="num" data-count="23">23</div><div class="lab">spider-flow 的 Fork</div></div>
+          </div>
+          <p class="stats-note">数据截至 2026 年 12 月。</p>
+        </div>
+      </header>
+
+      <!-- projects -->
+      <section id="projects">
+        <div class="sec-head reveal">
+          <h2>项目</h2><span class="en">/ projects</span>
+        </div>
+        <p class="sec-intro reveal">从 2019 年开始，我在 GitHub 上以 ClarGrain 的名字维护开源项目。最被大家认识的是下面这个。</p>
+
+        <article class="project">
+          <div class="project-top">
+            <h3>spider-flow</h3>
+            <span class="badge">代表作</span>
+            <span class="badge teal">MIT 开源</span>
+          </div>
+          <p class="desc">
+            新一代爬虫平台：<strong>以图形化方式定义爬虫流程，不写代码即可完成爬虫</strong>。
+            在画布上连节点、配参数，一条从抓取、解析到入库的流程就跑起来了；需要扩展时，再用插件补上。
+          </p>
+          <div class="feat-grid">
+            <div class="feat"><div class="ft">多种提取方式</div><div class="fd">CSS 选择器、正则、XPath、JsonPath，JSON / XML 格式都支持。</div></div>
+            <div class="feat"><div class="ft">动态页面也能抓</div><div class="fd">支持爬取 JS 动态渲染的页面，可配合 Selenium 插件。</div></div>
+            <div class="feat"><div class="ft">多数据源</div><div class="fd">SQL 的增删改查直接配在流程里，也能读写 CSV、XLS、图片等文件。</div></div>
+            <div class="feat"><div class="ft">代理与二进制</div><div class="fd">支持代理与二进制格式，应对更真实的抓取场景。</div></div>
+            <div class="feat"><div class="ft">插件扩展</div><div class="fd">自定义执行器、自定义函数；已有 Redis、OSS、MongoDB、OCR 等插件。</div></div>
+            <div class="feat"><div class="ft">监控与接口</div><div class="fd">任务监控加 HTTP 接口，流程可以被外部系统调用。</div></div>
+          </div>
+          <div class="project-foot">
+            <span class="meta"><b>54</b> stars</span>
+            <span class="meta"><b>23</b> forks</span>
+            <span class="meta">api / core / web 三个模块</span>
+            <span class="meta">since 2019</span>
+            <a class="btn primary" href="https://github.com/ClarGrain/spider-flow" target="_blank" rel="noopener">去 GitHub 看看 ↗</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- agent office -->
+      <section id="office">
+        <div class="sec-head reveal">
+          <h2>Agent 办公室</h2><span class="en">/ agent office</span>
+        </div>
+        <p class="sec-intro reveal">现在投入最多的一件事：一间 3D 的虚拟办公室，六个 AI 应用是里面的成员，各有工位和双屏显示器。</p>
+
+        <div class="office-grid">
+          <div class="office-copy reveal">
+            <p>
+              想法很简单：<strong>不同的 AI 各有所长，那就让它们像一个团队那样工作</strong>。
+              我把任务派发给合适的成员，由它亲自完成，再把结果带回来验收——而不是让某一个模型包办一切。
+            </p>
+            <ol class="steps">
+              <li><span><b>派发</b>——在任务板上写清要做什么，指定由哪位成员接单。</span></li>
+              <li><span><b>执行</b>——任务交给成员本人完成，过程留在它自己的屏幕上。</span></li>
+              <li><span><b>验收</b>——结果回到任务板，确认通过才算交付。</span></li>
+            </ol>
+          </div>
+
+          <div class="office-card">
+            <p class="oc-title">办公室成员</p>
+            <p class="oc-sub">点一位成员，看看他的工位。</p>
+            <div class="desks" id="desks"></div>
+            <div class="member-row" id="memberRow"></div>
+            <p class="office-status" id="officeStatus"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- now -->
+      <section id="now">
+        <div class="sec-head reveal">
+          <h2>现在</h2><span class="en">/ now</span>
+        </div>
+        <p class="sec-intro reveal">如果要用三句话介绍最近的我，大概是这样。</p>
+        <div class="now-grid">
+          <div class="now-card reveal">
+            <p class="k">OPEN SOURCE</p>
+            <h3>还在写开源</h3>
+            <p>GitHub 上有 26 个公开仓库，spider-flow 是其中最受欢迎的一个。把工具做得好用、让人少写重复代码，一直是我喜欢的事。</p>
+          </div>
+          <div class="now-card reveal">
+            <p class="k">AI AGENTS</p>
+            <h3>在调教 Agent 团队</h3>
+            <p>六个 AI 应用组成的 Agent 办公室正在运转：派发、执行、验收。我关心的不只是单个模型多强，而是它们能不能协作。</p>
+          </div>
+          <div class="now-card reveal">
+            <p class="k">TOOLBOX</p>
+            <h3>日常工具箱</h3>
+            <p>AI 与生产力工具已经是日常工作流的一部分，跨 Android、Mac 和 iPad 使用。</p>
+            <div class="chips">
+              <span class="chip">ChatGPT</span><span class="chip">Claude</span>
+              <span class="chip">Gemini</span><span class="chip">DeepSeek</span>
+              <span class="chip">Grok</span><span class="chip">千问</span>
+              <span class="chip">豆包</span><span class="chip">UX Pilot</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- contact -->
+      <div class="contact" id="contact">
+        <div>
+          <h2>聊聊？</h2>
+          <p>对 spider-flow 有问题或建议，最好的方式是去仓库提 Issue；项目也有一个 QQ 交流群。</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn primary" href="https://github.com/ClarGrain/spider-flow" target="_blank" rel="noopener">GitHub · ClarGrain ↗</a>
+          <button class="btn" id="copyQQ" type="button">复制 QQ 群号 720832964</button>
+        </div>
+        <p class="copy-note" id="copyNote" aria-live="polite"></p>
+      </div>
+
+      <footer>
+        <div class="foot-in">
+          <span class="mono">gitlee</span>
+          <span>© 2026 Git</span>
+          <span>spider-flow 以 MIT 协议开源</span>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* flow diagram */
+        var captions = {
+          fetch: "<strong>抓取页面</strong>——发出请求拿到页面内容，JS 动态渲染的页面也能处理。",
+          parse: "<strong>解析提取</strong>——用 CSS 选择器、XPath、JsonPath 或正则，把想要的数据挑出来。",
+          process: "<strong>数据处理</strong>——字符串、日期、文件、加解密等常用函数现成可用，流程还能嵌套。",
+          store: "<strong>存入数据源</strong>——直接写进数据库（SQL 增删改查），或保存成文件。",
+          proxy: "<strong>代理与插件</strong>——代理、Selenium、Redis、MongoDB、OCR……不够用就自己写插件扩展。",
+          monitor: "<strong>任务监控</strong>——盯着每条流程的运行状态，也能通过 HTTP 接口被外部调用。",
+          output: "<strong>输出结果</strong>——CSV、XLS、JSON，或者图片等二进制文件，按需导出。"
+        };
+        var captionEl = document.getElementById("flowCaption");
+        var nodes = document.querySelectorAll(".node");
+        function selectNode(node) {
+          nodes.forEach(function (n) { n.classList.toggle("active", n === node); });
+          captionEl.innerHTML = captions[node.getAttribute("data-node")] || "";
+        }
+        nodes.forEach(function (node) {
+          node.addEventListener("click", function () { selectNode(node); });
+          node.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(node); }
+          });
+        });
+        selectNode(document.querySelector('.node[data-node="fetch"]'));
+
+        /* agent office */
+        var members = [
+          { name: "DeepSeek", tag: "member 01" },
+          { name: "Gemini", tag: "member 02" },
+          { name: "Grok", tag: "member 03" },
+          { name: "千问", tag: "member 04" },
+          { name: "豆包", tag: "member 05" },
+          { name: "WorkBuddy", tag: "member 06" }
+        ];
+        var desksEl = document.getElementById("desks");
+        var rowEl = document.getElementById("memberRow");
+        var statusEl = document.getElementById("officeStatus");
+        members.forEach(function (m, i) {
+          var desk = document.createElement("div");
+          desk.className = "desk";
+          desk.innerHTML =
+            '<div class="screens"><span class="screen"></span><span class="screen"></span></div>' +
+            '<div class="who"></div><div class="role"></div>';
+          desk.querySelector(".who").textContent = m.name;
+          desk.querySelector(".role").textContent = m.tag;
+          desksEl.appendChild(desk);
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "member-btn";
+          btn.textContent = m.name;
+          btn.setAttribute("aria-pressed", "false");
+          btn.addEventListener("click", function () { selectMember(i); });
+          rowEl.appendChild(btn);
+        });
+        function selectMember(i) {
+          var desks = desksEl.children, btns = rowEl.children;
+          for (var j = 0; j < members.length; j++) {
+            desks[j].classList.toggle("on", j === i);
+            btns[j].setAttribute("aria-pressed", j === i ? "true" : "false");
+          }
+          statusEl.innerHTML =
+            "<strong>" + members[i].name + "</strong> 的工位亮起来了——双屏待命，等任务派发。";
+        }
+        selectMember(0);
+
+        /* copy QQ group */
+        var copyBtn = document.getElementById("copyQQ");
+        var copyNote = document.getElementById("copyNote");
+        copyBtn.addEventListener("click", function () {
+          function done(ok) {
+            copyNote.textContent = ok
+              ? "已复制群号 720832964，去 QQ 里搜索加入即可。"
+              : "复制没成功，群号是 720832964，手动输入也可以。";
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText("720832964").then(
+              function () { done(true); },
+              function () { done(false); }
+            );
+          } else {
+            done(false);
+          }
+        });
+
+      })();
+    </script>
+  </body>
+</html>
