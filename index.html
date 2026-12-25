@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Git（ClarGrain）的个人主页：开源项目 spider-flow 与 AI Agent 协作探索。" />
+    <meta name="description" content="Git（ClarGrain / gitlee）的个人主页：造工具的人，也在组建 AI 团队。开源爬虫平台 spider-flow 与 Agent 办公室。" />
     <link rel="icon" href="data:," />
-    <title>Git · 个人主页</title>
+    <title>Git · gitlee — 造工具，也组建 AI 团队</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -400,6 +400,62 @@
       .reveal.in { opacity: 1; transform: none; }
       .reveal.d1 { transition-delay: 0.08s; } .reveal.d2 { transition-delay: 0.16s; } .reveal.d3 { transition-delay: 0.24s; }
 
+
+      /* about / manifesto */
+      .manifesto {
+        font-size: clamp(24px, 3.6vw, 38px); font-weight: 900; line-height: 1.5;
+        margin: 0 0 40px; max-width: 24em;
+      }
+      .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+      .principle {
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 28px;
+        background: var(--surface); transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+      .principle:hover { transform: translateY(-5px); border-color: rgba(34, 211, 238, 0.55); }
+      .principle .no { font-family: var(--mono); font-size: 13px; color: var(--cyan); letter-spacing: 0.18em; margin: 0 0 16px; }
+      .principle h3 { margin: 0 0 10px; font-size: 21px; font-weight: 900; }
+      .principle p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .timeline {
+        border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+        padding: 10px 30px; margin-top: 16px;
+      }
+      .tl-row {
+        display: grid; grid-template-columns: 130px 1fr; gap: 22px; padding: 19px 0;
+        border-bottom: 1px dashed var(--line); align-items: baseline;
+      }
+      .tl-row:last-child { border-bottom: none; }
+      .tl-when { font-family: var(--mono); font-size: 13.5px; color: var(--cyan); letter-spacing: 0.06em; }
+      .tl-what { color: var(--ink-2); font-size: 15.5px; }
+      .tl-what b { color: var(--ink); }
+
+      /* mini projects */
+      .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+      .mini {
+        display: block; text-decoration: none; border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 28px; background: var(--surface);
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+      .mini:hover { transform: translateY(-5px); border-color: rgba(167, 139, 250, 0.6); }
+      .mini .k { font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; color: var(--violet); margin: 0 0 14px; }
+      .mini h3 { margin: 0 0 10px; font-size: 21px; font-weight: 900; }
+      .mini p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .mini .go { display: inline-block; margin-top: 18px; font-family: var(--mono); font-size: 13.5px; color: var(--cyan); }
+
+      .contact .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; position: relative; }
+      .contact .topics span {
+        font-size: 13.5px; padding: 6px 14px; border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.4); color: rgba(238, 242, 255, 0.92);
+        background: rgba(4, 10, 24, 0.28);
+      }
+
+      @media (max-width: 920px) {
+        .principles, .mini-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .tl-row { grid-template-columns: 1fr; gap: 4px; }
+        .timeline { padding: 6px 20px; }
+      }
+
       @media (max-width: 920px) {
         .hero { padding-top: 138px; }
         .hero-grid { grid-template-columns: 1fr; gap: 42px; }
@@ -440,11 +496,12 @@
         <div class="nav-in">
           <a class="wordmark" href="#top"><span class="orb"></span>gitlee<span class="dot">.</span></a>
           <div class="nav-links">
+            <a href="#about">关于</a>
             <a href="#projects">项目</a>
             <a href="#office">Agent 办公室</a>
             <a href="#now">现在</a>
             <a href="#contact">联系</a>
-            <a class="gh" href="https://github.com/ClarGrain/spider-flow" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="gh" href="https://github.com/ClarGrain" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
       </div>
@@ -456,15 +513,16 @@
         <div class="hero-ghost" aria-hidden="true">GITLEE</div>
         <div class="hero-grid">
           <div>
-            <p class="status"><span class="pulse"></span>SYSTEM ONLINE · ClarGrain on GitHub</p>
-            <h1>你好，我是 <span class="name grad-text">Git</span>。<br />把重复的事，<br />交给<span class="grad-text">流程</span>与 <span class="grad-text">Agent</span>。</h1>
+            <p class="status"><span class="pulse"></span>OPEN SOURCE · BUILDING WITH AGENTS</p>
+            <h1>我是 <span class="name grad-text">Git</span>。<br />造工具的人，<br />也在组建 <span class="grad-text">AI 团队</span>。</h1>
             <p class="lede">
-              我做开源工具，代表作是图形化爬虫平台 <strong>spider-flow</strong>——不写代码，拖拽节点就能定义一条爬虫流程。
-              最近在探索另一件事：让多个 <strong>AI Agent</strong> 像同事一样分工、执行、验收。
+              GitHub 上叫 <strong>ClarGrain</strong>，朋友叫我 <strong>gitlee</strong>。
+              我写了图形化爬虫平台 <strong>spider-flow</strong>，让不懂代码的人也能拖拽节点、跑通一条数据流程；
+              现在，我把同样的想法用在 AI 身上——给六个 Agent 一间办公室，让它们像同事一样接单、干活、交付。
             </p>
             <div class="cta-row">
-              <a class="btn primary" href="#projects">看我的项目 →</a>
-              <a class="btn" href="https://github.com/ClarGrain/spider-flow" target="_blank" rel="noopener">spider-flow 仓库 ↗</a>
+              <a class="btn primary" href="#projects">看代表作 →</a>
+              <a class="btn" href="#office">逛逛 Agent 办公室</a>
             </div>
             <div class="terminal" aria-label="终端简介">
               <div class="term-bar"><i></i><i></i><i></i><span>gitlee@github: ~</span></div>
@@ -536,25 +594,55 @@
 
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track" id="marqueeTrack">
-          <span>SPIDER-FLOW</span><span><b>◆</b></span><span>OPEN SOURCE</span><span><b>◆</b></span><span>AI AGENTS</span><span><b>◆</b></span><span>NO-CODE CRAWLER</span><span><b>◆</b></span><span>AGENT OFFICE</span><span><b>◆</b></span><span>CLARGRAIN</span><span><b>◆</b></span>
+          <span>AUTOMATION</span><span><b>◆</b></span><span>SPIDER-FLOW</span><span><b>◆</b></span><span>OPEN SOURCE</span><span><b>◆</b></span><span>AGENT TEAM</span><span><b>◆</b></span><span>BUILD IN PUBLIC</span><span><b>◆</b></span><span>GITLEE</span><span><b>◆</b></span>
         </div>
       </div>
 
       <div class="stats reveal">
         <div class="stats-grid">
-          <div class="stat"><div class="num grad-text" data-count="26">26</div><div class="lab">GitHub 公开仓库</div></div>
-          <div class="stat"><div class="num grad-text" data-count="18">18</div><div class="lab">其中原创项目</div></div>
-          <div class="stat"><div class="num"><span class="grad-text" data-count="54">54</span><span class="unit">★</span></div><div class="lab">spider-flow 的 Star</div></div>
-          <div class="stat"><div class="num grad-text" data-count="23">23</div><div class="lab">spider-flow 的 Fork</div></div>
+          <div class="stat"><div class="num grad-text" data-count="26">26</div><div class="lab">个公开仓库，全部在 GitHub</div></div>
+          <div class="stat"><div class="num grad-text" data-count="18">18</div><div class="lab">个原创项目，其余是学习与收藏</div></div>
+          <div class="stat"><div class="num"><span class="grad-text" data-count="54">54</span><span class="unit">★</span></div><div class="lab">颗 Star，给了 spider-flow</div></div>
+          <div class="stat"><div class="num grad-text" data-count="23">23</div><div class="lab">次 Fork，被人拿去接着改</div></div>
         </div>
         <p class="stats-note">// data as of 2026-12 · github.com/ClarGrain</p>
       </div>
 
+      <!-- about -->
+      <section id="about">
+        <p class="sec-tag reveal">01 / ABOUT</p>
+        <h2 class="reveal">关于我</h2>
+        <p class="manifesto reveal">重复第二次的事，就值得被<span class="grad-text">流程</span>接管；<br />一个人忙不过来的事，就值得组一个<span class="grad-text">团队</span>——哪怕成员是 AI。</p>
+        <div class="principles">
+          <div class="principle reveal">
+            <p class="no">PRINCIPLE 01</p>
+            <h3>先流程，后代码</h3>
+            <p>动手之前先把事情拆成节点：输入是什么、每一步做什么、结果落到哪里。流程想清楚了，代码只是把节点连起来。</p>
+          </div>
+          <div class="principle reveal d1">
+            <p class="no">PRINCIPLE 02</p>
+            <h3>工具要让人变强</h3>
+            <p>好工具不是炫技，而是让原本做不到的人也能做到。spider-flow 让不懂代码的人跑爬虫，就是这个道理。</p>
+          </div>
+          <div class="principle reveal d2">
+            <p class="no">PRINCIPLE 03</p>
+            <h3>结果要能验收</h3>
+            <p>无论是爬虫抓回的数据，还是 Agent 交回的答案，都要有明确的标准：对不对、够不够，一看便知。</p>
+          </div>
+        </div>
+        <div class="timeline reveal">
+          <div class="tl-row"><span class="tl-when">2019</span><span class="tl-what">在 GitHub 以 <b>ClarGrain</b> 的名字开始维护开源项目，<b>spider-flow</b> 是其中最被大家认识的一个。</span></div>
+          <div class="tl-row"><span class="tl-when">持续更新</span><span class="tl-what">仓库慢慢攒到 <b>26 个公开、18 个原创</b>，spider-flow 收到 <b>54 颗 Star、23 次 Fork</b>，还有一个 QQ 交流群。</span></div>
+          <div class="tl-row"><span class="tl-when">2026.12</span><span class="tl-what"><b>Agent 办公室</b>开张：六个 AI 应用入驻工位，开始以团队的方式接任务、交结果。</span></div>
+          <div class="tl-row"><span class="tl-when">就是现在</span><span class="tl-what">这个主页上线——下一步，给它绑上一个<b>属于自己的域名</b>。</span></div>
+        </div>
+      </section>
+
       <!-- projects -->
       <section id="projects">
-        <p class="sec-tag reveal">01 / PROJECTS</p>
-        <h2 class="reveal">项目</h2>
-        <p class="sec-intro reveal">从 2019 年开始，我在 GitHub 上以 ClarGrain 的名字维护开源项目。最被大家认识的是下面这个。</p>
+        <p class="sec-tag reveal">02 / PROJECTS</p>
+        <h2 class="reveal">代表作与<span class="grad-text">在做的事</span></h2>
+        <p class="sec-intro reveal">如果只留一个项目介绍自己，我会选 spider-flow。它把我对工具的理解，几乎都装进去了。</p>
 
         <article class="glass project reveal">
           <div class="project-top">
@@ -563,8 +651,9 @@
             <span class="badge teal">MIT 开源</span>
           </div>
           <p class="desc">
-            新一代爬虫平台：<strong>以图形化方式定义爬虫流程，不写代码即可完成爬虫</strong>。
-            在画布上连节点、配参数，一条从抓取、解析到入库的流程就跑起来了；需要扩展时，再用插件补上。
+            做它的原因很朴素：爬虫明明是一条流程——抓页面、挑数据、清洗、入库——却总要为每条流程重写一遍代码。
+            spider-flow 把这件事搬上画布：<strong>拖拽节点、连线、配参数，不写代码也能定义一条完整的爬虫流程</strong>；
+            遇到画布表达不了的，再用插件和自定义函数补上。简单的事情简单做，复杂的事情有出口。
           </p>
           <div class="feat-grid">
             <div class="feat">
@@ -600,30 +689,52 @@
             <a class="btn primary" href="https://github.com/ClarGrain/spider-flow" target="_blank" rel="noopener">去 GitHub 看看 ↗</a>
           </div>
         </article>
+
+        <div class="mini-grid">
+          <a class="mini reveal" href="#office">
+            <p class="k">IN PROGRESS</p>
+            <h3>Agent 办公室</h3>
+            <p>一间 3D 虚拟办公室，六个 AI 成员各有工位与双屏。任务派发、执行、验收，全程像一个真团队。</p>
+            <span class="go">去办公室看看 →</span>
+          </a>
+          <a class="mini reveal d1" href="#top">
+            <p class="k">YOU ARE HERE</p>
+            <h3>gitlee 个人主页</h3>
+            <p>就是你正在看的这一页：粒子网络、发光流程图、终端打字机。下一步，绑上自己的域名正式安家。</p>
+            <span class="go">回到顶部 ↑</span>
+          </a>
+          <a class="mini reveal d2" href="https://github.com/ClarGrain" target="_blank" rel="noopener">
+            <p class="k">AND MORE</p>
+            <h3>另外 25 个仓库</h3>
+            <p>原创、实验与收藏都在 GitHub 上。想了解我最近在折腾什么，看提交记录比看介绍更准。</p>
+            <span class="go">github.com/ClarGrain ↗</span>
+          </a>
+        </div>
       </section>
 
       <!-- agent office -->
       <section id="office">
-        <p class="sec-tag reveal">02 / AGENT OFFICE</p>
+        <p class="sec-tag reveal">03 / AGENT OFFICE</p>
         <h2 class="reveal">Agent <span class="grad-text">办公室</span></h2>
-        <p class="sec-intro reveal">现在投入最多的一件事：一间 3D 的虚拟办公室，六个 AI 应用是里面的成员，各有工位和双屏显示器。</p>
+        <p class="sec-intro reveal">现在投入最多的一件事。不是再找一个更强的模型，而是让已经很强的几个，学会一起干活。</p>
 
         <div class="office-grid">
           <div class="office-copy reveal">
             <p>
-              想法很简单：<strong>不同的 AI 各有所长，那就让它们像一个团队那样工作</strong>。
-              我把任务派发给合适的成员，由它亲自完成，再把结果带回来验收——而不是让某一个模型包办一切。
+              每个 AI 都有擅长和不擅长的事，与其指望某一个包办一切，不如<strong>像组团队一样给它们分工</strong>。
+              办公室里有六位成员，各有工位和双屏显示器；任务派给谁，就由谁亲自完成，结果带回来验收——
+              DeepSeek 已经交回了第一单，并通过验收。
             </p>
             <ol class="steps">
-              <li><span><b>派发</b>——在任务板上写清要做什么，指定由哪位成员接单。</span></li>
-              <li><span><b>执行</b>——任务交给成员本人完成，过程留在它自己的屏幕上。</span></li>
-              <li><span><b>验收</b>——结果回到任务板，确认通过才算交付。</span></li>
+              <li><span><b>派发</b>——任务写清目标与标准，挑最合适的成员接单，而不是谁顺手给谁。</span></li>
+              <li><span><b>执行</b>——成员在自己的工位上亲自完成，过程留在它自己的屏幕上，不代笔。</span></li>
+              <li><span><b>验收</b>——结果回到任务板逐项核对，通过才算交付，不通过就打回重做。</span></li>
             </ol>
           </div>
 
           <div class="glass office-card reveal d1">
             <p class="oc-title"><span class="live-dot"></span>办公室成员</p>
-            <p class="oc-sub">点一位成员，看看他的工位。</p>
+            <p class="oc-sub">六位成员，六种脾气。点一位，看看他的工位。</p>
             <div class="desks" id="desks"></div>
             <div class="member-row" id="memberRow"></div>
             <p class="office-status" id="officeStatus"></p>
@@ -633,29 +744,29 @@
 
       <!-- now -->
       <section id="now">
-        <p class="sec-tag reveal">03 / NOW</p>
-        <h2 class="reveal">现在</h2>
-        <p class="sec-intro reveal">如果要用三句话介绍最近的我，大概是这样。</p>
+        <p class="sec-tag reveal">04 / NOW</p>
+        <h2 class="reveal">最近在<span class="grad-text">忙什么</span></h2>
+        <p class="sec-intro reveal">一张给访客的近况快照，更新于 2026 年 12 月。</p>
         <div class="now-grid">
           <div class="now-card reveal">
-            <p class="k">OPEN SOURCE</p>
-            <h3>还在写开源</h3>
-            <p>GitHub 上有 26 个公开仓库，spider-flow 是其中最受欢迎的一个。把工具做得好用、让人少写重复代码，一直是我喜欢的事。</p>
+            <p class="k">BUILDING</p>
+            <h3>给 Agent 立规矩</h3>
+            <p>办公室的派发与验收机制还在打磨：任务怎么拆、标准怎么定、结果怎么核对。规矩立好了，团队才跑得起来。</p>
           </div>
           <div class="now-card reveal d1">
-            <p class="k">AI AGENTS</p>
-            <h3>在调教 Agent 团队</h3>
-            <p>六个 AI 应用组成的 Agent 办公室正在运转：派发、执行、验收。我关心的不只是单个模型多强，而是它们能不能协作。</p>
+            <p class="k">MAINTAINING</p>
+            <h3>守着 spider-flow</h3>
+            <p>仓库、Issue 和 QQ 群里的提问，都是真实用户在用脚投票。把工具维护好、让人少写重复代码，依然是我喜欢的事。</p>
           </div>
           <div class="now-card reveal d2">
             <p class="k">TOOLBOX</p>
-            <h3>日常工具箱</h3>
-            <p>AI 与生产力工具已经是日常工作流的一部分，跨 Android、Mac 和 iPad 使用。</p>
+            <h3>手边的工具箱</h3>
+            <p>AI 已经是日常工作流的一部分，跨 Android、Mac 与 iPad 随手切换。下面这些，是出镜率最高的。</p>
             <div class="chips">
               <span class="chip">ChatGPT</span><span class="chip">Claude</span>
               <span class="chip">Gemini</span><span class="chip">DeepSeek</span>
               <span class="chip">Grok</span><span class="chip">千问</span>
-              <span class="chip">豆包</span><span class="chip">UX Pilot</span>
+              <span class="chip">豆包</span><span class="chip">WorkBuddy</span><span class="chip">UX Pilot</span>
             </div>
           </div>
         </div>
@@ -664,11 +775,15 @@
       <!-- contact -->
       <div class="contact reveal" id="contact">
         <div>
-          <h2>聊聊？</h2>
-          <p>对 spider-flow 有问题或建议，最好的方式是去仓库提 Issue；项目也有一个 QQ 交流群。</p>
+          <h2>有想法？来聊聊。</h2>
+          <p>spider-flow 的问题或建议，去仓库提 Issue 最容易被我看到；想闲聊或一起折腾，QQ 群里见。</p>
+          <div class="topics">
+            <span>spider-flow 使用与插件</span><span>爬虫流程设计</span>
+            <span>AI Agent 协作</span><span>开源项目</span>
+          </div>
         </div>
         <div class="contact-actions">
-          <a class="btn primary" href="https://github.com/ClarGrain/spider-flow" target="_blank" rel="noopener">GitHub · ClarGrain ↗</a>
+          <a class="btn primary" href="https://github.com/ClarGrain" target="_blank" rel="noopener">GitHub · ClarGrain ↗</a>
           <button class="btn" id="copyQQ" type="button">复制 QQ 群号 720832964</button>
         </div>
         <p class="copy-note" id="copyNote" aria-live="polite"></p>
@@ -677,9 +792,9 @@
       <footer>
         <div class="foot-in">
           <span class="mono">gitlee.</span>
-          <span>© 2026 Git</span>
+          <span>© 2026 Git · ClarGrain</span>
           <span>spider-flow 以 MIT 协议开源</span>
-          <span class="mono" style="margin-left:auto">built with flow &amp; agents</span>
+          <span class="mono" style="margin-left:auto">built with flow, agents &amp; starlight</span>
         </div>
       </footer>
     </main>
@@ -753,9 +868,10 @@
 
         /* ---------- terminal typing ---------- */
         var lines = [
-          { cmd: "whoami", out: "<b>git</b> · aka ClarGrain · open-source developer" },
-          { cmd: "ls projects/", out: "<b>spider-flow</b> ★54 &nbsp; agent-office/ &nbsp; +24 more" },
-          { cmd: "cat motto.txt", out: "把重复的事，交给<b>流程</b>和 <b>Agent</b>。" }
+          { cmd: "whoami", out: "<b>git</b> · ClarGrain · tool builder" },
+          { cmd: "cat principles.txt", out: "先<b>流程</b>，后代码；结果要能<b>验收</b>。" },
+          { cmd: "ls ~/now", out: "<b>spider-flow/</b> &nbsp; agent-office/ &nbsp; this-page.html" },
+          { cmd: "./run --team agents", out: "<b>6 members</b> online · waiting for tasks_" }
         ];
         var cmdEl = document.getElementById("typeCmd");
         var outEl = document.getElementById("typeOut");
@@ -826,12 +942,12 @@
 
         /* ---------- agent office ---------- */
         var members = [
-          { name: "DeepSeek", tag: "MEMBER 01" },
-          { name: "Gemini", tag: "MEMBER 02" },
-          { name: "Grok", tag: "MEMBER 03" },
-          { name: "千问", tag: "MEMBER 04" },
-          { name: "豆包", tag: "MEMBER 05" },
-          { name: "WorkBuddy", tag: "MEMBER 06" }
+          { name: "DeepSeek", tag: "深度思考担当", desc: "首单已验收通过，工位常亮" },
+          { name: "Gemini", tag: "多面手", desc: "什么都懂一点，适合打前站" },
+          { name: "Grok", tag: "直言快语", desc: "反应快，观点鲜明" },
+          { name: "千问", tag: "中文理解", desc: "中文语境里的稳妥选择" },
+          { name: "豆包", tag: "亲和沟通", desc: "好说话，适合对外的活" },
+          { name: "WorkBuddy", tag: "办公搭档", desc: "文档与日常事务的一把好手" }
         ];
         var desksEl = document.getElementById("desks");
         var rowEl = document.getElementById("memberRow");
@@ -860,7 +976,7 @@
             desks[j].classList.toggle("on", j === i);
             btns[j].setAttribute("aria-pressed", j === i ? "true" : "false");
           }
-          statusEl.innerHTML = "&gt; <strong>" + members[i].name + "</strong> 工位已点亮 · 双屏待命，等待任务派发_";
+          statusEl.innerHTML = "&gt; <strong>" + members[i].name + "</strong> · " + members[i].tag + " —— " + members[i].desc + "_";
         }
         selectMember(0);
 
